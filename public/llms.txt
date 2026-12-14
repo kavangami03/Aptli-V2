@@ -1,0 +1,22 @@
+# Aptli
+
+> Aptli is a hotel profit intelligence platform. It helps hotel owners identify missed revenue, spot recurring guest issues and operate with clearer visibility, without adding more work for already stretched teams.
+
+Aptli works alongside a hotel's existing PMS and OTA connections (for example Booking.com, Expedia, Google Hotels, TripAdvisor, Opera PMS and SynXis). It surfaces issues a team may not have time to track manually, such as OTA commission mismatches and virtual cards that were missed or undercharged.
+
+How it works:
+
+1. Connect the property: start with the systems the hotel already uses.
+2. Review what surfaces: missed revenue and guest-related signals, in a cleaner format that delivers actionable operational insights.
+3. Act on what matters first: focus on the issues that matter most, without adding unnecessary complexity for the team.
+
+Contact: sales@aptli.ai, 866-APTLI-AI. 2603 Camino Ramon, Suite 200, San Ramon, CA 94583.
+
+## Pages
+
+- [Home](https://aptli.ai/): what Aptli is, the outcomes it targets, how it works, FAQs and the request-access form
+- [Privacy Policy](https://aptli.ai/privacy-policy/)
+- [Terms of Service](https://aptli.ai/terms-of-service/)
+- [Cookie Policy](https://aptli.ai/cookie-policy/)
+
+<!-- Keep this file in sync with src/lib/site.ts launchPages. -->
