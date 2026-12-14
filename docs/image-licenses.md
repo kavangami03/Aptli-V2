@@ -30,16 +30,12 @@ Paths are relative to `src/assets/images/`. The Pexels page is the proof of sour
 | home/step-reconcile.jpg          | Home, How it works (Connect)      | https://www.pexels.com/photo/22046211/ |
 | home/step-prove.jpg              | Home, How it works (Review)       | https://www.pexels.com/photo/8296970/  |
 | home/step-act.jpg                | Home, How it works (Act)          | https://www.pexels.com/photo/22046261/ |
-| home/faq-what-is-aptli.jpg       | Home, FAQ                         | https://www.pexels.com/photo/8068770/  |
-| home/after-laptop.jpg            | Home, FAQ                         | https://www.pexels.com/photo/3184160/  |
-| home/faq-front-desk.jpg          | Home, FAQ                         | https://www.pexels.com/photo/5378703/  |
-| home/faq-approve-tablet.jpg      | Home, FAQ                         | https://www.pexels.com/photo/7681753/  |
 | home/cta-handshake.jpg           | Home, Request Access              | https://www.pexels.com/photo/8470832/  |
 | home/footer-review-call.jpg      | Footer tile (every page)          | https://www.pexels.com/photo/4226122/  |
 | home/control-received-phone.jpg  | Footer tile (every page)          | https://www.pexels.com/photo/6969615/  |
 | home/footer-portfolio-hotels.jpg | Footer tile (every page)          | https://www.pexels.com/photo/15380840/ |
 
-That is 17 photos in total, all from Pexels.
+That is 13 photos in total, all from Pexels.
 
 ## Rules for adding photos later
 

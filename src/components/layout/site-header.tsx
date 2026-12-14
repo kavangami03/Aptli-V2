@@ -3,7 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/cn";
@@ -13,7 +13,7 @@ import { mainNav, site } from "@/lib/site";
 /**
  * Sticky header.
  * - Transparent over the dark home hero, then soft-white after 24px of scroll.
- * - Slides away on scroll down, back on scroll up (transform only).
+ * - Always stays in view (sticky); the active section is highlighted in the nav.
  * - Desktop (≥1200): inline anchor nav. Touch widths: full-screen menu.
  */
 const DARK_HERO_ROUTES = ["/"];
@@ -21,33 +21,18 @@ const DARK_HERO_ROUTES = ["/"];
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
   // Pages whose hero is a dark photo: header text is light until the user scrolls.
   const overDark = !scrolled && !menuOpen && DARK_HERO_ROUTES.includes(pathname);
 
-  // Hide on scroll down / show on scroll up, with a 12px direction threshold so the small
-  // per-frame deltas of Lenis smooth scrolling can never toggle it back and forth (flicker).
+  // The header always stays in view (sticky). Scrolling only switches it to its solid ground.
   useEffect(() => {
     let raf = 0;
-    let anchor = window.scrollY; // where the current direction started
-    let lastDir = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const dir = Math.sign(y - lastY.current);
-        if (dir !== 0 && dir !== lastDir) {
-          anchor = lastY.current;
-          lastDir = dir;
-        }
-        lastY.current = y;
-        setScrolled((prev) => (prev === y > 24 ? prev : y > 24));
-        if (y < 160) return setHidden((h) => (h ? false : h));
-        if (Math.abs(y - anchor) < 12) return;
-        const shouldHide = dir > 0;
-        setHidden((h) => (h === shouldHide ? h : shouldHide));
+        const y = window.scrollY > 24;
+        setScrolled((prev) => (prev === y ? prev : y));
       });
     };
     onScroll();
@@ -57,6 +42,27 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  // Scroll spy (home only): the nav link whose section crosses a thin band near the middle of the
+  // screen is marked active. Over the hero and the contact form no link is active.
+  const [spy, setSpy] = useState<string | null>(null);
+  const active = pathname === "/" ? spy : null;
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const els = mainNav
+      .map((item) => document.getElementById(item.href.split("#")[1] ?? ""))
+      .filter((el): el is HTMLElement => el !== null);
+    const inBand = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inBand.add(e.target.id) : inBand.delete(e.target.id)));
+        setSpy(els.find((el) => inBand.has(el.id))?.id ?? null);
+      },
+      { rootMargin: "-40% 0px -59% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   // Transient UI resets when the route is hidden by <Activity> or changes.
   useLayoutEffect(() => {
@@ -76,12 +82,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transform-gpu transition-transform duration-500 ease-(--ease-out)",
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
-        )}
-      >
+      <header className="fixed inset-x-0 top-0 z-50">
         {/* Background on its own layer: only its opacity animates (no blur, no colour repaint). */}
         <div
           aria-hidden
@@ -109,19 +110,35 @@ export function SiteHeader() {
 
           <nav aria-label="Main" className="max-bp1200:hidden">
             <ul className="flex items-center gap-1">
-              {mainNav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "inline-flex h-11 items-center rounded-[10px] px-4 font-display text-nav font-semibold transition-colors",
-                      overDark ? "text-paper hover:bg-white/10" : "text-ink hover:bg-paper-2",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {mainNav.map((item) => {
+                const isActive = active === item.href.split("#")[1];
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "location" : undefined}
+                      className={cn(
+                        "relative isolate inline-flex h-11 items-center rounded-[10px] px-4 font-display text-nav font-semibold transition-colors duration-300",
+                        isActive
+                          ? "text-paper"
+                          : overDark
+                            ? "text-paper hover:bg-white/10"
+                            : "text-ink hover:bg-paper-2",
+                      )}
+                    >
+                      {/* Active pill: fades and scales in (transform/opacity only). */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute inset-0 -z-10 rounded-[10px] bg-ink transition-[opacity,scale] duration-300 ease-(--ease-out)",
+                          isActive ? "scale-100 opacity-100" : "scale-90 opacity-0",
+                        )}
+                      />
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -189,7 +206,8 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-11 items-center gap-4 font-display text-h4 font-bold"
+                    aria-current={active === item.href.split("#")[1] ? "location" : undefined}
+                    className="flex min-h-11 items-center gap-4 font-display text-h4 font-bold aria-[current=location]:text-brand-600"
                   >
                     <span className="num text-small text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                     {item.label}

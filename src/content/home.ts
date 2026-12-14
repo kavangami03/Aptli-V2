@@ -1,8 +1,4 @@
 import type { StaticImageData } from "next/image";
-import faqEvaluate from "@/assets/images/home/faq-approve-tablet.jpg";
-import faqCombine from "@/assets/images/home/faq-front-desk.jpg";
-import faqOutcomes from "@/assets/images/home/after-laptop.jpg";
-import faqPms from "@/assets/images/home/faq-what-is-aptli.jpg";
 import guestReviews from "@/assets/images/home/hero-manager-approving.jpg";
 import guestIssues from "@/assets/images/home/who-general-manager.jpg";
 import otaMismatch from "@/assets/images/home/leak-cancelled-stay.jpg";
@@ -135,9 +131,6 @@ export const faqs = [
       "Start by connecting one property. Review what Aptli surfaces over the trial period. If the issues it finds are real and actionable, it's working. No training, no ramp-up.",
   },
 ];
-
-/** One photo per FAQ, same order, none repeated on the page. */
-export const faqImages = [faqPms, faqOutcomes, faqCombine, faqEvaluate];
 
 /** Request Access form options (live site). Top bands say "More than" so the ranges don't overlap. */
 export const propertyOptions = ["1–5", "6–10", "More than 10"];

@@ -15,6 +15,7 @@ import { mediaConditions } from "@/lib/motion";
  *   data-reveal="pop"    scale .4 → 1 from centre     (badges, hub nodes, icons)
  *
  * Elements that enter together are staggered (ScrollTrigger.batch). Transform + opacity only.
+ * Put `data-reveal-off` on a section to keep everything inside it static.
  * Reduced motion: nothing is hidden or moved. Re-runs on every route change.
  */
 const from: Record<string, gsap.TweenVars> = {
@@ -31,9 +32,11 @@ export function AutoReveal() {
   useEffect(() => {
     if (window.matchMedia(mediaConditions.reduceMotion).matches) return;
 
-    // Only elements on the visible route (hidden <Activity> routes are display:none).
+    // Only elements on the visible route (hidden <Activity> routes are display:none), and none
+    // inside a `data-reveal-off` block (sections that are meant to stay static).
     const els = gsap.utils
       .toArray<HTMLElement>("[data-reveal]")
+      .filter((el) => !el.closest("[data-reveal-off]"))
       .filter((el) => el.offsetParent !== null || getComputedStyle(el).position === "fixed");
 
     const groups = new Map<string, HTMLElement[]>();

@@ -2,7 +2,7 @@
 
 Marketing site for **Aptli**, a hotel profit intelligence platform ([aptli.ai](https://aptli.ai)).
 
-- **Design and animation** come from the first build (`../Aptil`): paper and ink grounds, the red `#ec5224` accent, the preloader, mask-rise hero lines, `data-reveal` entries, the sticky "How it works" console and the footer tiles.
+- **Design and animation** come from the first build (`../Aptil`): paper and ink grounds, the red `#ec5224` accent, the preloader, mask-rise hero lines, `data-reveal` entries and the footer tiles. "How it works" is three static cards (no scroll effects, at the client's request).
 - **Content and section order** come from the live site, aptli.ai (read on 11 Dec 2026): Hero, partner strip, Mission & Values, Outcomes, How it works, FAQs and Request Access, plus the three legal pages.
 
 ## Commands

@@ -33,7 +33,7 @@ src/
     motion/            AutoReveal (data-reveal), ClipReveal, HeroStage, Parallax, SplitReveal, StackCards, Reveal
     providers/         Providers (Motion LazyMotion + Lenis), SmoothScroll (Lenis on the GSAP ticker)
     sections/home/     homepage sections, one per file (hero, partner-marquee, mission, outcomes, how-it-works, faq, request-access)
-    sections/shared/   faq-read, legal-page
+    sections/shared/   legal-page
     ui/                Button / ArrowLink, Container, Section, SectionIntro / Kicker, Select, Logo
     seo/               JsonLd
   content/             page copy (home.ts, legal.ts), taken from the live site https://aptli.ai
@@ -53,7 +53,7 @@ public/llms.txt        AI-readable site summary; keep in sync with site.ts launc
 - **Breakpoints are desktop-first and fixed**: write the 1920 design unprefixed, then override with `max-bp1800:` … `max-bp375:` (the 16 kavan breakpoints). The default `sm/md/lg/xl` variants are disabled on purpose.
 
 ### Animation
-- **Entry reveals**: add `data-reveal="up|card|tag|line|pop"` to an element. `AutoReveal` (in the layout) batches them with ScrollTrigger, so a section needs no animation code of its own.
+- **Entry reveals**: add `data-reveal="up|card|tag|line|pop"` to an element. `AutoReveal` (in the layout) batches them with ScrollTrigger, so a section needs no animation code of its own. Put `data-reveal-off` on a section to keep it static (How it works uses this).
 - **GSAP**: import only from `@/lib/gsap`. Always `useGSAP(…, { scope })` + `gsap.matchMedia()` with `mediaConditions.okMotion` / `desktop` from `@/lib/motion`. Animate transform/opacity only.
 - **Motion**: `m.*` components only (LazyMotion strict); eases and durations from `@/lib/motion`.
 - **Lenis** runs globally through `SmoothScroll` (GSAP ticker). For scrollable panels add `data-lenis-prevent`.

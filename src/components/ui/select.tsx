@@ -134,7 +134,7 @@ export function Select({
         onClick={() => (open ? setOpen(false) : openAt(selected >= 0 ? selected : 0))}
         onKeyDown={onKey}
         className={cn(
-          "flex h-12 w-full items-center justify-between gap-3 rounded-[12px] bg-paper px-4 text-left text-[1rem] ring-1 ring-line transition-[box-shadow,background-color] outline-none",
+          "flex h-11 w-full items-center justify-between gap-3 rounded-[12px] bg-paper px-4 text-left text-[1rem] ring-1 ring-line transition-[box-shadow,background-color] outline-none",
           "focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-brand-600",
           open && "bg-surface ring-2 ring-brand-600",
           invalid && !open && "ring-2 ring-block",

@@ -36,7 +36,7 @@ function Field({
     <div className={cn("min-w-0", className)}>
       <label
         htmlFor={id}
-        className="mb-1.5 flex items-baseline justify-between gap-2 font-display text-small font-bold text-ink"
+        className="mb-1 flex items-baseline justify-between gap-2 font-display text-small font-bold text-ink"
       >
         {label}
         {optional && <span className="font-sans text-caption font-normal text-subtle">Optional</span>}
@@ -149,7 +149,7 @@ export function RequestAccessForm() {
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${uid}-${k}-err` : undefined,
     className: cn(
-      "h-12 w-full rounded-[12px] bg-paper px-4 text-[1rem] text-ink ring-1 ring-line transition-[box-shadow,background-color] outline-none placeholder:text-subtle focus:bg-surface focus:ring-2 focus:ring-brand-600",
+      "h-11 w-full rounded-[12px] bg-paper px-4 text-[1rem] text-ink ring-1 ring-line transition-[box-shadow,background-color] outline-none placeholder:text-subtle focus:bg-surface focus:ring-2 focus:ring-brand-600",
       errors[k] && "ring-2 ring-block",
     ),
   });
@@ -165,12 +165,12 @@ export function RequestAccessForm() {
   });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-4">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-3">
       <p aria-live="polite" className={cn("text-small font-medium text-block", !errorCount && "sr-only")}>
         {errorCount ? `Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} below.` : ""}
       </p>
 
-      <div className="grid grid-cols-2 gap-4 max-bp576:grid-cols-1">
+      <div className="grid grid-cols-2 gap-3 max-bp576:grid-cols-1">
         <Field {...fieldProps("firstName", "First name")}>
           <input type="text" autoComplete="given-name" {...inputProps("firstName")} />
         </Field>
@@ -193,7 +193,7 @@ export function RequestAccessForm() {
       <Field {...fieldProps("company", "Hotel / company")}>
         <input type="text" autoComplete="organization" {...inputProps("company")} />
       </Field>
-      <div className="grid grid-cols-2 gap-4 max-bp576:grid-cols-1">
+      <div className="grid grid-cols-2 gap-3 max-bp576:grid-cols-1">
         <Field {...fieldProps("properties", "Number of properties")}>
           <Select {...selectProps("properties", propertyOptions, "Select")} />
         </Field>
@@ -211,7 +211,7 @@ export function RequestAccessForm() {
         <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <Button type="submit" variant="brand" size="lg" className="mt-2 w-full" disabled={status === "sending"}>
+      <Button type="submit" variant="brand" size="lg" className="mt-1 w-full" disabled={status === "sending"}>
         {status === "sending" ? "Sending your request" : "Submit"}
       </Button>
 

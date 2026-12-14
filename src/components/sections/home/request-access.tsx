@@ -41,7 +41,8 @@ export function RequestAccess() {
   return (
     <Section id="contact" tone="paper" className="pb-[calc(var(--spacing-section-y)+1.5rem)]">
       <Reveal>
-        <div className="on-ink relative grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-stack-xl rounded-[32px] bg-ink p-stack-xl text-paper max-bp1200:grid-cols-1 max-bp576:p-stack-md">
+        {/* No `on-ink` here: the white form card sits inside, and its Submit must use the light-ground hover. */}
+        <div className="relative grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-stack-lg rounded-[28px] bg-ink p-stack-lg text-paper max-bp1200:grid-cols-1 max-bp576:p-stack-md">
           <span
             aria-hidden
             className="absolute -bottom-6 left-1/2 h-7 w-14 -translate-x-1/2 bg-ink [clip-path:polygon(0_0,100%_0,50%_100%)]"
@@ -51,22 +52,22 @@ export function RequestAccess() {
             <Kicker tone="dark" className="self-start">
               Request Access
             </Kicker>
-            <h2 className="mt-4 max-w-[16ch] text-h2 text-paper">
+            <h2 className="mt-4 max-w-[18ch] text-h3 text-paper">
               See what insights <em className="accent">Aptli can bring</em> to your property
             </h2>
-            <p className="mt-stack-md max-w-[40ch] text-lead text-paper/75">
+            <p className="mt-3 max-w-[40ch] text-body text-paper/75">
               Tell us a bit about your property and what you&apos;d like to improve.
             </p>
 
-            <ul className="mt-stack-lg grid gap-3">
+            <ul className="mt-stack-md grid gap-1">
               {contactRows.map((r) => {
                 const inner = (
                   <>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-white/8 text-brand-400 ring-1 ring-white/12">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-white/8 text-brand-400 ring-1 ring-white/12">
                       <svg
                         aria-hidden
                         viewBox="0 0 24 24"
-                        className="size-5"
+                        className="size-[1.125rem]"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="1.7"
@@ -76,7 +77,7 @@ export function RequestAccess() {
                         {r.icon}
                       </svg>
                     </span>
-                    <span className="min-w-0 font-display font-bold">{r.label}</span>
+                    <span className="min-w-0 font-display text-small font-bold">{r.label}</span>
                   </>
                 );
                 return (
@@ -84,12 +85,12 @@ export function RequestAccess() {
                     {r.href ? (
                       <a
                         href={r.href}
-                        className="group/c inline-flex items-center gap-4 transition-colors hover:text-brand-300"
+                        className="group/c inline-flex min-h-11 items-center gap-3 transition-colors hover:text-brand-300"
                       >
                         {inner}
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-4">{inner}</span>
+                      <span className="inline-flex min-h-11 items-center gap-3">{inner}</span>
                     )}
                   </li>
                 );
@@ -98,7 +99,7 @@ export function RequestAccess() {
 
             <figure
               data-reveal="card"
-              className="relative mt-stack-lg aspect-[16/9] overflow-hidden rounded-[22px] ring-4 ring-white/5 max-bp1200:hidden"
+              className="relative mt-stack-md min-h-48 flex-1 overflow-hidden rounded-[20px] ring-4 ring-white/5 max-bp1200:hidden"
             >
               <Image
                 src={handshake}
@@ -111,9 +112,11 @@ export function RequestAccess() {
             </figure>
           </div>
 
-          <div className="min-w-0 rounded-[24px] bg-surface p-stack-lg text-ink shadow-lg max-bp576:p-5">
-            <h3 className="text-h4">Request Access</h3>
-            <p className="mt-2 mb-stack-md text-muted">A few details, then we will be in touch to set up a meeting.</p>
+          <div className="min-w-0 rounded-[24px] bg-surface p-stack-md text-ink shadow-lg max-bp576:p-5">
+            <h3 className="text-h5">Request Access</h3>
+            <p className="mt-1 mb-4 text-small text-muted">
+              A few details, then we will be in touch to set up a meeting.
+            </p>
             <RequestAccessForm />
           </div>
         </div>
